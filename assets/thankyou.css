@@ -1,0 +1,226 @@
+:root {
+	--jabiru-thankyou-navy: #001b38;
+	--jabiru-thankyou-red: #ed1c24;
+	--jabiru-thankyou-line: #dce5ef;
+	--jabiru-thankyou-muted: #617087;
+	--jabiru-thankyou-soft: #f6f9fc;
+}
+
+body.woocommerce-order-received .woocommerce {
+	width: min(1120px, calc(100% - 32px));
+	margin: 0 auto;
+	padding: 54px 0 70px;
+	color: var(--jabiru-thankyou-navy);
+}
+
+body.woocommerce-order-received .woocommerce-order {
+	display: flow-root;
+}
+
+body.woocommerce-order-received .woocommerce-thankyou-order-received {
+	position: relative;
+	margin: 0 0 22px !important;
+	padding: 28px 30px 28px 86px !important;
+	border: 1px solid #cfe7d9;
+	border-radius: 10px;
+	background: linear-gradient(135deg, #f4fff8 0%, #fff 72%);
+	box-shadow: 0 12px 32px rgba(0, 27, 56, .07);
+	color: var(--jabiru-thankyou-navy) !important;
+	font-size: 20px !important;
+	font-weight: 750 !important;
+	line-height: 1.35 !important;
+}
+
+body.woocommerce-order-received .woocommerce-thankyou-order-received::before {
+	content: "✓";
+	position: absolute;
+	top: 50%;
+	left: 28px;
+	display: grid;
+	width: 40px;
+	height: 40px;
+	place-items: center;
+	transform: translateY(-50%);
+	border-radius: 50%;
+	background: #e5f8ed;
+	color: #159447;
+	font-size: 22px;
+	font-weight: 800;
+}
+
+body.woocommerce-order-received ul.woocommerce-order-overview {
+	display: grid !important;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	margin: 0 0 18px !important;
+	padding: 0 !important;
+	overflow: hidden;
+	border: 1px solid var(--jabiru-thankyou-line);
+	border-radius: 9px;
+	background: #fff;
+	box-shadow: 0 10px 28px rgba(0, 27, 56, .06);
+	list-style: none !important;
+}
+
+/* WooCommerce clearfix pseudo-elements become unwanted grid cells. */
+body.woocommerce-order-received ul.woocommerce-order-overview::before,
+body.woocommerce-order-received ul.woocommerce-order-overview::after,
+body.woocommerce-order-received .woocommerce-customer-details .woocommerce-columns::before,
+body.woocommerce-order-received .woocommerce-customer-details .woocommerce-columns::after {
+	display: none !important;
+	content: none !important;
+}
+
+body.woocommerce-order-received ul.woocommerce-order-overview li {
+	display: flex !important;
+	min-width: 0;
+	min-height: 88px;
+	margin: 0 !important;
+	padding: 20px 18px !important;
+	flex-direction: column;
+	justify-content: center;
+	border: 0 !important;
+	border-right: 1px solid var(--jabiru-thankyou-line) !important;
+	color: var(--jabiru-thankyou-muted) !important;
+	font-size: 10px !important;
+	font-weight: 700;
+	line-height: 1.35;
+	text-transform: uppercase;
+}
+
+body.woocommerce-order-received ul.woocommerce-order-overview li:last-child { border-right: 0 !important; }
+body.woocommerce-order-received ul.woocommerce-order-overview li strong {
+	display: block;
+	margin-top: 6px;
+	overflow-wrap: anywhere;
+	color: var(--jabiru-thankyou-navy) !important;
+	font-size: 14px !important;
+	font-weight: 750 !important;
+	line-height: 1.35 !important;
+	text-transform: none;
+}
+
+body.woocommerce-order-received .jabiru-thankyou-actions {
+	display: flex;
+	margin: 0 0 34px;
+	gap: 12px;
+}
+
+body.woocommerce-order-received .jabiru-order-button {
+	display: inline-flex;
+	min-width: 150px;
+	min-height: 46px;
+	padding: 10px 22px;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--jabiru-thankyou-navy);
+	border-radius: 5px;
+	font-size: 13px;
+	font-weight: 750;
+	line-height: 1;
+	text-decoration: none !important;
+	transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+body.woocommerce-order-received .jabiru-order-button--primary { background: var(--jabiru-thankyou-red); border-color: var(--jabiru-thankyou-red); color: #fff; }
+body.woocommerce-order-received .jabiru-order-button--secondary { background: var(--jabiru-thankyou-navy); color: #fff; }
+body.woocommerce-order-received .jabiru-order-button:hover { background: #fff; color: var(--jabiru-thankyou-navy); transform: translateY(-1px); }
+
+body.woocommerce-order-received .woocommerce-order-details,
+body.woocommerce-order-received .woocommerce-customer-details {
+	margin: 0 0 28px !important;
+}
+
+body.woocommerce-order-received .woocommerce-order-details__title,
+body.woocommerce-order-received .woocommerce-column__title {
+	margin: 0 0 14px !important;
+	color: var(--jabiru-thankyou-navy) !important;
+	font-size: 21px !important;
+	font-weight: 750 !important;
+	line-height: 1.25 !important;
+}
+
+body.woocommerce-order-received table.woocommerce-table--order-details {
+	width: 100%;
+	margin: 0 !important;
+	overflow: hidden;
+	border: 1px solid var(--jabiru-thankyou-line) !important;
+	border-collapse: separate !important;
+	border-spacing: 0 !important;
+	border-radius: 9px;
+	background: #fff;
+	box-shadow: 0 10px 28px rgba(0, 27, 56, .055);
+}
+body.woocommerce-order-received table.woocommerce-table--order-details th,
+body.woocommerce-order-received table.woocommerce-table--order-details td {
+	padding: 15px 18px !important;
+	border: 0 !important;
+	border-bottom: 1px solid var(--jabiru-thankyou-line) !important;
+	color: #33445a !important;
+	font-size: 13px !important;
+	line-height: 1.45 !important;
+}
+body.woocommerce-order-received table.woocommerce-table--order-details thead th {
+	background: var(--jabiru-thankyou-navy) !important;
+	color: #fff !important;
+	font-weight: 750 !important;
+}
+body.woocommerce-order-received table.woocommerce-table--order-details tr:last-child th,
+body.woocommerce-order-received table.woocommerce-table--order-details tr:last-child td { border-bottom: 0 !important; }
+body.woocommerce-order-received table.woocommerce-table--order-details tfoot th { color: var(--jabiru-thankyou-navy) !important; font-weight: 700 !important; }
+body.woocommerce-order-received table.woocommerce-table--order-details tfoot tr:nth-last-child(-n+2) th,
+body.woocommerce-order-received table.woocommerce-table--order-details tfoot tr:nth-last-child(-n+2) td { background: var(--jabiru-thankyou-soft); }
+body.woocommerce-order-received table.woocommerce-table--order-details a { color: var(--jabiru-thankyou-navy) !important; font-weight: 700; text-decoration: none !important; }
+body.woocommerce-order-received table.woocommerce-table--order-details a:hover { color: var(--jabiru-thankyou-red) !important; }
+
+body.woocommerce-order-received .woocommerce-customer-details .woocommerce-columns {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: start;
+	gap: 22px;
+}
+body.woocommerce-order-received .woocommerce-customer-details .woocommerce-column {
+	float: none !important;
+	width: auto !important;
+	max-width: none !important;
+}
+body.woocommerce-order-received .woocommerce-customer-details address {
+	min-height: 155px;
+	margin: 0 !important;
+	padding: 20px 22px !important;
+	border: 1px solid var(--jabiru-thankyou-line) !important;
+	border-radius: 9px !important;
+	background: #fff;
+	box-shadow: 0 10px 28px rgba(0, 27, 56, .05);
+	color: #405069;
+	font-size: 13px;
+	font-style: normal;
+	line-height: 1.7;
+}
+
+body.woocommerce-order-received .woocommerce-order > p:not(.woocommerce-thankyou-order-received) {
+	display: none !important;
+}
+
+@media (max-width: 767px) {
+	body.woocommerce-order-received .woocommerce {
+		width: auto !important;
+		max-width: 560px;
+		margin-right: 16px !important;
+		margin-left: 16px !important;
+		padding: 30px 0 46px;
+		box-sizing: border-box;
+	}
+	body.woocommerce-order-received .woocommerce-thankyou-order-received { padding: 22px 18px 22px 70px !important; font-size: 17px !important; }
+	body.woocommerce-order-received .woocommerce-thankyou-order-received::before { left: 18px; width: 36px; height: 36px; }
+	body.woocommerce-order-received ul.woocommerce-order-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	body.woocommerce-order-received ul.woocommerce-order-overview li { min-height: 76px; padding: 15px !important; border-bottom: 1px solid var(--jabiru-thankyou-line) !important; }
+	body.woocommerce-order-received ul.woocommerce-order-overview li:nth-child(2n) { border-right: 0 !important; }
+	body.woocommerce-order-received ul.woocommerce-order-overview li:last-child { grid-column: 1 / -1; border-bottom: 0 !important; }
+	body.woocommerce-order-received .jabiru-thankyou-actions { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 28px; }
+	body.woocommerce-order-received .jabiru-order-button { min-width: 0; padding-right: 12px; padding-left: 12px; }
+	body.woocommerce-order-received .woocommerce-order-details__title,
+	body.woocommerce-order-received .woocommerce-column__title { font-size: 18px !important; }
+	body.woocommerce-order-received table.woocommerce-table--order-details th,
+	body.woocommerce-order-received table.woocommerce-table--order-details td { padding: 12px 11px !important; font-size: 12px !important; }
+	body.woocommerce-order-received .woocommerce-customer-details .woocommerce-columns { grid-template-columns: 1fr; gap: 18px; }
+	body.woocommerce-order-received .woocommerce-customer-details address { min-height: 0; }
+}
